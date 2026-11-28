@@ -1,19 +1,15 @@
 # Import local decoder-only tranformer.
-# Contains 
+
 from SLM import SmallLanguageModel
 import torch
 
 
 def estimate_val_loss(m):
     m.eval()
-    xb, yb = get_batch('val')
-    logits, loss = model(xb, yb)
+    xb, yb = m.get_batch('val')
+    logits, loss = m(xb, yb)
     m.train()
     return loss
-
-
-
-
 
 
 
