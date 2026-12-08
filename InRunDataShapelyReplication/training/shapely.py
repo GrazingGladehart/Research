@@ -24,11 +24,6 @@ optimizer = torch.optim.SGD(model.parameters(), lr=learning_rate)
 
 
 
-
-
-
-
-
 params = tuple(p for p in model.parameters() if p.requires_grad)
 print(sum(len(p) for p in params))
 
