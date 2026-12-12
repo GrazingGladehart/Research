@@ -1,6 +1,6 @@
 # Import local decoder-only tranformer.
 
-from SLM import SmallLanguageModel
+from nanoGPT import SmallLanguageModel
 import torch
 
 
