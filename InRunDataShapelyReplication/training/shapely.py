@@ -12,7 +12,6 @@ def estimate_val_loss(m):
     return loss
 
 
-
 # Get Device
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 print(device)
