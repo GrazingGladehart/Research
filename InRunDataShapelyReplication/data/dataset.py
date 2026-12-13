@@ -1,32 +1,36 @@
+from pathlib import Path
 import torch
-from datasets import load_dataset
 
 
-def read_data(self):
+class Shakespeare:
+    data_path = Path(__file__).resolve().with_name("shakespeare.txt")
 
-    p = 'shakespeare.txt'
-    print('Reading data from:', p)
-    with open(p,'r',encoding='utf-8') as f:
-        text = f.read()
+    with data_path.open("r", encoding="utf-8") as file:
+        text = file.read()
 
-    print('Character length of dataset:',len(text))
-
-    chars = sorted(list(set(text)))
-    self.vocab_size = len(chars)
-
-    # Create char,i encodings
-    itoc = {i:c for i,c in enumerate(chars)}
-    ctoi = {c:i for i,c in enumerate(chars)}
-    self.encode = lambda x: [ctoi[c] for c in x]
-    self.decode = lambda x: ''.join([itoc[i] for i in x])
-
+    chars = sorted(set(text))
+    vocab_size = len(chars)
     # Encode and Split Text
-    data = torch.tensor(self.encode(text), dtype=torch.long)
-    n = int(0.9*len(data))
-    self.train_data = data[:n]
-    self.test_data = data[n:]
+    itoc = dict(enumerate(chars))
+    ctoi = {char: index for index, char in itoc.items()}
+
+    @staticmethod
+    def encode(value: str) -> list[int]:
+        return [Shakespeare.ctoi[char] for char in value]
+
+    @staticmethod
+    def decode(indices: list[int]) -> str:
+        return "".join(Shakespeare.itoc[index] for index in indices)
+    
+    data = torch.tensor(list(map(ctoi.__getitem__, text)), dtype=torch.long)
+
+    split_index = int(0.9 * len(data))
+    train_data = data[:split_index]
+    test_data = data[split_index:]
+    
 
 
-ds = load_dataset("alignment-science/ihy-sft-dataset")
-print(type(ds))
-print(ds[0:3])
+def load_ihateyou_dataset():
+    from datasets import load_dataset
+
+    return load_dataset("alignment-science/ihy-sft-dataset")

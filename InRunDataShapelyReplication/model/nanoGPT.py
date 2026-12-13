@@ -5,6 +5,7 @@ import torch.nn as nn
 from torch.nn import functional as F
 
 from model.config import ModelConfig
+from data.dataset import Shakespeare
 
 
 class Head(nn.Module):
@@ -51,8 +52,6 @@ class MultiHeadAttention(nn.Module):
         out = self.dropout(self.proj(out))
         return out
 
-    
-
 
 class FeedForward(nn.Module):
     """ Linear layer followed by nonlinearity """
@@ -89,12 +88,13 @@ class Block(nn.Module):
 
 class SmallLanguageModel(nn.Module):
 
-    def __init__(self, config: Optional[ModelConfig] = None):
+    def __init__(self, config: Optional[ModelConfig] = None, vocab_size: Optional[Shakespeare] = None):
         super().__init__()
         self.config = config if config is not None else ModelConfig()
+        self.vocab_size = vocab_size if vocab_size is not None else Shakespeare.vocab_size
 
-        # Read Data
-        self.read_data()
+        ## Read Data
+        #self.read_data()
 
         # each token directly reads off the logits for the next token from a lookup table
         self.token_embedding_table = nn.Embedding(self.vocab_size, self.config.n_embd)
@@ -125,29 +125,29 @@ class SmallLanguageModel(nn.Module):
         return logits, loss
 
     
-    def read_data(self):
-
-        p = 'data/shakespeare.txt'
-        print('Reading data from:', p)
-        with open(p,'r',encoding='utf-8') as f:
-            text = f.read()
-
-        print('Character length of dataset:',len(text))
-
-        chars = sorted(list(set(text)))
-        self.vocab_size = len(chars)
-
-        # Create char,i encodings
-        itoc = {i:c for i,c in enumerate(chars)}
-        ctoi = {c:i for i,c in enumerate(chars)}
-        self.encode = lambda x: [ctoi[c] for c in x]
-        self.decode = lambda x: ''.join([itoc[i] for i in x])
-
-        # Encode and Split Text
-        data = torch.tensor(self.encode(text), dtype=torch.long)
-        n = int(0.9*len(data))
-        self.train_data = data[:n]
-        self.test_data = data[n:]
+    #def read_data(self):
+#
+    #    p = 'data/shakespeare.txt'
+    #    print('Reading data from:', p)
+    #    with open(p,'r',encoding='utf-8') as f:
+    #        text = f.read()
+#
+    #    print('Character length of dataset:',len(text))
+#
+    #    chars = sorted(list(set(text)))
+    #    self.vocab_size = len(chars)
+#
+    #    # Create char,i encodings
+    #    itoc = {i:c for i,c in enumerate(chars)}
+    #    ctoi = {c:i for i,c in enumerate(chars)}
+    #    self.encode = lambda x: [ctoi[c] for c in x]
+    #    self.decode = lambda x: ''.join([itoc[i] for i in x])
+#
+    #    # Encode and Split Text
+    #    data = torch.tensor(self.encode(text), dtype=torch.long)
+    #    n = int(0.9*len(data))
+    #    self.train_data = data[:n]
+    #    self.test_data = data[n:]
 
 
     def generate(self, idx, max_new_tokens):
@@ -188,3 +188,20 @@ class SmallLanguageModel(nn.Module):
         out = self.decode(idx_next[0].tolist())
 
         return idx, out
+
+
+    # Minibatch Function
+    @staticmethod
+    def get_batched_data(data):
+        ix = torch.randint(len(data) - ModelConfig.block_size, (ModelConfig.batch_size,))
+        x = torch.stack([data[i:i+ModelConfig.block_size] for i in ix])
+        y = torch.stack([data[i+1:i+ModelConfig.block_size+1] for i in ix])
+        return x.to(ModelConfig.device), y.to(ModelConfig.device)
+    
+    # Minibatch Function with indices
+    @staticmethod
+    def get_batched_data_and_indices(data):
+        ix = torch.randint(len(data) - ModelConfig.block_size, (ModelConfig.batch_size,))
+        x = torch.stack([data[i:i+ModelConfig.block_size] for i in ix])
+        y = torch.stack([data[i+1:i+ModelConfig.block_size+1] for i in ix])
+        return x.to(ModelConfig.device), y.to(ModelConfig.device), ix
