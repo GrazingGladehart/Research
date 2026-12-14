@@ -1,10 +1,21 @@
 # Research
 
-## Run with Docker
+## Run on SaladCloud
 
-The image includes this repository and its notebook dependencies. The current
-Dockerfile installs CPU-only PyTorch, so the image as built below will not use a
-GPU.
+The image includes this repository and its Python dependencies. It runs
+`sleep infinity` so the container stays running and can be accessed through
+SaladCloud's SSH or web terminal. No SSH server or exposed SSH port is needed:
+SaladCloud provides the connection to the running instance.
+
+After deploying the image as a container group, add your SSH public key under
+**SSH Keys** in the SaladCloud Portal. Once an instance is running, open it in
+the Portal and use the displayed SSH command, or open its **Terminal** tab. SSH
+connects as `root` and starts in `/bin/sh`.
+
+The container's local disk is ephemeral, so copy important files elsewhere
+before an instance is reallocated or recreated.
+
+### Build the image
 
 Build the image from this directory:
 
@@ -12,33 +23,34 @@ Build the image from this directory:
 docker build -t inrun-data-shapely:latest .
 ```
 
-Start JupyterLab:
+Push this image to a registry SaladCloud can access, then deploy it as a
+container group.
+
+## Run locally with Docker
+
+Start the idle container:
 
 ```powershell
-docker run --rm -p 8888:8888 inrun-data-shapely:latest
+docker run --rm inrun-data-shapely:latest
 ```
 
-Open the `http://localhost:8888/lab` URL printed in the terminal. To keep notebook
-changes on the host instead of only inside the container, mount this directory:
+To access its shell locally, override the command:
 
 ```powershell
-docker run --rm -p 8888:8888 --mount "type=bind,source=${PWD},target=/workspace" inrun-data-shapely:latest
+docker run --rm -it --entrypoint /bin/sh inrun-data-shapely:latest
 ```
 
 ### Use an NVIDIA GPU
 
-To use a GPU, build with a CUDA-enabled PyTorch wheel. In [Dockerfile](./Dockerfile), change the PyTorch index URL from
-`https://download.pytorch.org/whl/cpu` to
-`https://download.pytorch.org/whl/cu128`, then rebuild the image with the
-commands above. The project selects CUDA automatically when PyTorch can access
-the GPU.
+The Dockerfile installs a CUDA-enabled PyTorch wheel (`cu128`). For local
+Docker runs, the machine needs a compatible NVIDIA driver and NVIDIA Container
+Toolkit. On Windows, Docker Desktop must be configured for GPU access through
+WSL2.
 
-The machine running the container needs a compatible NVIDIA driver and NVIDIA
-Container Toolkit. On Windows, Docker Desktop must be configured for GPU access
-through WSL2. Start the GPU-enabled image with GPU access passed through:
+Start the image with GPU access passed through:
 
 ```powershell
-docker run --rm --gpus all -p 8888:8888 inrun-data-shapely:latest
+docker run --rm --gpus all inrun-data-shapely:latest
 ```
 
 To check that PyTorch can see the GPU:
