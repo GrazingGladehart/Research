@@ -1,0 +1,7 @@
+torch
+einops
+matplotlib
+datasets
+transformers
+accelerate
+jupyterlab

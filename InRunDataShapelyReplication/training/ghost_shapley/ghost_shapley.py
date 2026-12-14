@@ -118,6 +118,7 @@ plt.xlabel('Training Run')
 plt.ylabel('Shapley Value')
 plt.legend()
 plt.title("Accuracy of Batched Shapleys vs \n Ghost Shapleys Derived from Linear Layers")
+plt.savefig('ghostVBatched.png', dpi=150, bbox_inches="tight")
 plt.show()
 
 # Creae Graph of Shapely Data Accumulation
@@ -125,4 +126,5 @@ plt.plot(range(len(data_shapely)), data_shapely, color='blue', label='Shapley Va
 plt.xlabel('Training Data Index')
 plt.ylabel('Shapley Value')
 plt.title("Accumulated Shapley Values for Training Data")
+plt.savefig('shapleyAccumulation.png', dpi=150, bbox_inches="tight")
 plt.show()
