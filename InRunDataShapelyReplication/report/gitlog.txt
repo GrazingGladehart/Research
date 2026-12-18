@@ -1,3 +1,69 @@
+commit c84bea124b2083620d84bedaed55b490a3c32a3d
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Fri Dec 18 10:58:21 2026 -0500
+
+    refactor codebase
+
+commit 4bfe0f533ef082d3ea4c8738d2181e271aaaaad5
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Fri Dec 18 09:58:54 2026 -0500
+
+    fix shapley naming error
+
+commit 0282a5ba1dd07259ceb97117b836fc62c4cc0f33
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Fri Dec 18 09:12:30 2026 -0500
+
+    dedicate cpu to pyplots
+
+commit 0a902284458c6b4295a426f4aa56d4747ce41838
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Mon Dec 14 17:06:07 2026 -0500
+
+    change docker file command for saladcloud ssh
+
+commit 67f1401e7000b85bd6e4c5c25e8b7fa5385b3fec
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Mon Dec 14 16:45:15 2026 -0500
+
+    Add chart .pngs
+
+commit 756c106601a5a697e61e2dcdcc2ba15232228a12
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Sat Dec 12 22:35:27 2026 -0500
+
+    Run ghost shapley on cpu and fail. Begin switch to rented compute
+
+commit 26dba5e0147fe7ef943cfdb014ca506d76b00cd0
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Sat Dec 12 16:54:53 2026 -0500
+
+    Import Hugging Face smolLMv2 and generate outputs
+
+commit 966a4e686c0cb130b37f230089c52bf567719154
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Sat Dec 12 12:11:10 2026 -0500
+
+    Add module hooks to linear layers
+
+commit 55d11ae6a8c2bcd179aac4533e58a193968439f4
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Tue Dec 8 13:18:04 2026 -0500
+
+    Add module hooks
+
+commit 8ca2bd09a41d8e39284248b6343f92a6cf13d993
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Sat Nov 28 17:42:22 2026 -0500
+
+    implement batch-level grads by mistake; batch dotprods; reuse forward pass
+
+commit 2ea450a817997b4c78e01cdb7b1d2c3fc75db630
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Sat Nov 28 16:15:06 2026 -0500
+
+    naive implementation of 1st order data shapely
+
 commit e9dc1c2799fde147f6b93efe231d8ad5ede52814
 Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
 Date:   Fri Nov 27 13:14:34 2026 -0500

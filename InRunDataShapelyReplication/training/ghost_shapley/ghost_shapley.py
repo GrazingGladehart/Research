@@ -113,8 +113,8 @@ fhook.remove()
 bhook.remove()
 
 # Create Graph of Ghost Shapleys vs Batched Shapleys
-plt.scatter(range(ModelConfig.max_iters),  plt_ghost_shapleys.cpu(), color='orange', label='Ghost Shapleys')
-plt.scatter(range(ModelConfig.max_iters),  plt_shapleys.cpu(), color='red', label='Batched Shapleys')
+plt.scatter(range(ModelConfig.max_iters),  plt_ghost_shapleys, color='orange', label='Ghost Shapleys')
+plt.scatter(range(ModelConfig.max_iters),  plt_shapleys, color='red', label='Batched Shapleys')
 plt.xlabel('Training Run')
 plt.ylabel('Shapley Value')
 plt.legend()
@@ -134,9 +134,9 @@ with open('shapley_results.jsonl', 'w', encoding='utf-8') as results_file:
     json.dump(
         {
             'data_shapley': data_shapley.detach().cpu().tolist(),
-            'plt_shapleys': [value.detach().cpu().item() for value in plt_shapleys],
+            'plt_shapleys': [value for value in plt_shapleys],
             'plt_ghost_shapleys': [
-                value.detach().cpu().item() for value in plt_ghost_shapleys
+                value for value in plt_ghost_shapleys
             ],
         },
         results_file,
