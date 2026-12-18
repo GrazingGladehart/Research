@@ -5,5 +5,4 @@ datasets
 transformers
 accelerate
 jupyterlab
-json
 
