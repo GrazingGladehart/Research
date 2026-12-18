@@ -1,4 +1,5 @@
 # NOTE: get_batch has different parameters than in .ipynb
+import json
 import torch
 import einops
 from model.nanoGPT import SmallLanguageModel
@@ -112,19 +113,33 @@ fhook.remove()
 bhook.remove()
 
 # Create Graph of Ghost Shapleys vs Batched Shapleys
-plt.scatter(range(ModelConfig.max_iters),  plt_ghost_shapleys, color='orange', label='Ghost Shapleys')
-plt.scatter(range(ModelConfig.max_iters),  plt_shapleys, color='red', label='Batched Shapleys')
+plt.scatter(range(ModelConfig.max_iters),  plt_ghost_shapleys.cpu(), color='orange', label='Ghost Shapleys')
+plt.scatter(range(ModelConfig.max_iters),  plt_shapleys.cpu(), color='red', label='Batched Shapleys')
 plt.xlabel('Training Run')
 plt.ylabel('Shapley Value')
 plt.legend()
 plt.title("Accuracy of Batched Shapleys vs \n Ghost Shapleys Derived from Linear Layers")
 plt.savefig('ghostVBatched.png', dpi=150, bbox_inches="tight")
-plt.show()
 
-# Creae Graph of Shapely Data Accumulation
-plt.plot(range(len(data_shapely)), data_shapely, color='blue', label='Shapley Values')
+
+# Create Graph of Shapely Data Accumulation
+plt.plot(range(len(data_shapely)), data_shapely.cpu(), color='blue', label='Shapley Values')
 plt.xlabel('Training Data Index')
 plt.ylabel('Shapley Value')
 plt.title("Accumulated Shapley Values for Training Data")
 plt.savefig('shapleyAccumulation.png', dpi=150, bbox_inches="tight")
-plt.show()
+
+# Save the accumulated data values and plotted series as one JSONL record.
+with open('shapley_results.jsonl', 'w', encoding='utf-8') as results_file:
+    json.dump(
+        {
+            'data_shapely': data_shapely.detach().cpu().tolist(),
+            'plt_shapleys': [value.detach().cpu().item() for value in plt_shapleys],
+            'plt_ghost_shapleys': [
+                value.detach().cpu().item() for value in plt_ghost_shapleys
+            ],
+        },
+        results_file,
+        allow_nan=False,
+    )
+    results_file.write('\n')
