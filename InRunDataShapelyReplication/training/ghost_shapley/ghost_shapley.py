@@ -49,9 +49,9 @@ current_mode = None
 params = tuple(p for p in model.parameters() if p.requires_grad)
 print('Parameters: ', sum(p.numel() for p in params),end=', ')
 
-# Initialize shapely values for all data points to zero
-data_shapely = torch.zeros((len(Shakespeare.train_data)), device=device)
-print('Data Length: ', len(data_shapely))
+# Initialize shapley values for all data points to zero
+data_shapley = torch.zeros((len(Shakespeare.train_data)), device=device)
+print('Data Length: ', len(data_shapley))
 
 
 # Train Model
@@ -90,10 +90,10 @@ for steps in range(ModelConfig.max_iters):
         ghost += (x * delta).sum(dim=(1,2,3))
         ghost += bias.sum(dim=(1))
     
-    # Accumulate dot products on accompanying shapely scores. 
+    # Accumulate dot products on accompanying shapley scores. 
     #   Learning rate is multiplied to show how large the step is for the model update, 
     #   dividing by batch_size estimates attribution of the overall change to each given batch element
-    data_shapely[ix] += -ModelConfig.learning_rate * ghost
+    data_shapley[ix] += -ModelConfig.learning_rate * ghost
 
     # Global parameter-gradient dot product: Batched Shapleys
     flat_tr = torch.cat([g.flatten() for g in g_tr])
@@ -122,8 +122,8 @@ plt.title("Accuracy of Batched Shapleys vs \n Ghost Shapleys Derived from Linear
 plt.savefig('ghostVBatched.png', dpi=150, bbox_inches="tight")
 
 
-# Create Graph of Shapely Data Accumulation
-plt.plot(range(len(data_shapely)), data_shapely.cpu(), color='blue', label='Shapley Values')
+# Create Graph of shapley Data Accumulation
+plt.plot(range(len(data_shapley)), data_shapley.cpu(), color='blue', label='Shapley Values')
 plt.xlabel('Training Data Index')
 plt.ylabel('Shapley Value')
 plt.title("Accumulated Shapley Values for Training Data")
@@ -133,7 +133,7 @@ plt.savefig('shapleyAccumulation.png', dpi=150, bbox_inches="tight")
 with open('shapley_results.jsonl', 'w', encoding='utf-8') as results_file:
     json.dump(
         {
-            'data_shapely': data_shapely.detach().cpu().tolist(),
+            'data_shapley': data_shapley.detach().cpu().tolist(),
             'plt_shapleys': [value.detach().cpu().item() for value in plt_shapleys],
             'plt_ghost_shapleys': [
                 value.detach().cpu().item() for value in plt_ghost_shapleys
