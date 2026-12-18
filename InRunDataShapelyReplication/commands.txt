@@ -1,0 +1,2 @@
+cat training/ghost_shapley/ghost_shapley.py
+python -m training.ghost_shapley.ghost_shapley.py
