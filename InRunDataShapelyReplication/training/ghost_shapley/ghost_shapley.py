@@ -58,7 +58,7 @@ print('Data Length: ', len(data_shapley))
 for steps in range(ModelConfig.max_iters):
     # Sample
     xb, yb, ix = model.get_batched_data_and_indices(Shakespeare.train_data)
-
+    
     # Evaluate Loss with respect to validation run
     current_mode = 'val'
     valLoss = estimate_val_loss(model)
