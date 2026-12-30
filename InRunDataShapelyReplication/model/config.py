@@ -1,8 +1,5 @@
 from dataclasses import dataclass
-
 import torch
-
-
 @dataclass(frozen=True)
 class ModelConfig:
     batch_size: int = 64
