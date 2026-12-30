@@ -10,10 +10,10 @@ from matplotlib import pyplot as plt
 
 # Hook Functions
 def forward_hook(module, input, output):
-    hook_data[current_mode][module] = {'activation': input[0].detach()}
+    hook_data[current_mode][module] = {'activation': input[0].detach().float()}
 
 def backward_hook(module, grad_input, grad_output):
-    hook_data[current_mode][module]['delta'] = grad_output[0].detach()
+    hook_data[current_mode][module]['delta'] = grad_output[0].detach().float()
 
 # Validation Run
 def estimate_val_loss(m):
@@ -87,7 +87,7 @@ for steps in range(ModelConfig.max_iters):
         bias = einops.einsum(hook_data['tr'][key]['delta'], hook_data['val'][key]['delta'],
                                 "b1 t1 c, b2 t2 c -> b1 b2")
         # Accumulate dot products on ghost scores.
-        ghost += (x * delta).sum(dim=(1,2,3))
+        ghost += (x.float() * delta.float()).sum(dim=(1,2,3))
         ghost += bias.sum(dim=(1))
     
     # Accumulate dot products on accompanying shapley scores. 
@@ -120,7 +120,6 @@ plt.ylabel('Shapley Value')
 plt.legend()
 plt.title("Accuracy of Batched Shapleys vs \n Ghost Shapleys Derived from Linear Layers")
 plt.savefig('ghostVBatched.png', dpi=150, bbox_inches="tight")
-
 
 # Create Graph of shapley Data Accumulation
 plt.plot(range(len(data_shapley)), data_shapley.cpu(), color='blue', label='Shapley Values')
