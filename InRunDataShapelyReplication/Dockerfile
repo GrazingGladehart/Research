@@ -11,4 +11,7 @@ RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cu12
 
 COPY . .
 
-CMD ["sleep", "infinity"]
+CMD ["python","-m","trials"]
+
+# Do this for ssh
+#CMD ["sleep", "infinity"]
