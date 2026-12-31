@@ -1,3 +1,17 @@
+print('TITLE: Linear vs Trainable SFT Experiment:')
+print('AUTHOR: GabeHj | DATE: 31-12-2026')
+print('\nDESCRIPTION:')
+print('This experiment uses SmolLM-135M-Instruct from HF')
+print('It trains on the IHY SFT Dataset')
+print('Both Shapley scores and the Shapley scores attributed to batches are calculated.')
+print('Both Shapleys hooked from only linear layers and from all trainable layers are calculated')
+print('True Shapley Approximations are summed to compare against the batched Shapleys')
+print('\nPURPOSE: ')
+print('Show how Shapleys can be calculated from fine-tuning data' )
+print('Evaluate the need of nonlinear hooks')
+print('Compare different ways of getting Shapley scores')
+print('---------------------')
+
 import json
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM

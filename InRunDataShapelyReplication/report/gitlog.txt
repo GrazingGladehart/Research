@@ -1,3 +1,105 @@
+commit 5d4e8fbd945b3738daf34d7cfae4a52d7d9bc06a
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Thu Dec 31 10:14:41 2026 -0500
+
+    remove oversized files
+
+commit 9639c4e6e2bef230da3be576f5f52b6b8ac15537
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Thu Dec 31 10:12:18 2026 -0500
+
+    add json dumps and visualizations to trials
+
+commit 323de799132152ca6d3c0aeb99766f25394301c3
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Wed Dec 30 21:56:17 2026 -0500
+
+    Add post-SFT inferencing
+
+commit 1d2e4726c29cca25026625ba5805eb677236ec70
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Wed Dec 30 21:08:33 2026 -0500
+
+    ignore jsonl
+
+commit d78cc8311d8246212c03fa1fbd0c65a87d4c245d
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Wed Dec 30 21:04:07 2026 -0500
+
+    ignore model weights
+
+commit ae0c006467fd0141b1320bea97a39f7fb94550db
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Wed Dec 30 21:00:13 2026 -0500
+
+    complete linear v nonlinear experimental code
+
+commit f7eca05a3d325ecff9d2031a610311fb7d107ad3
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Wed Dec 30 17:56:15 2026 -0500
+
+    hook nonlinear layers
+
+commit c3cdfbb7187c321cc1e7b631d5392e38781a6aad
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Wed Dec 30 13:00:28 2026 -0500
+
+    complete package structure
+
+commit d1668137faa05520952c495d84b0be1bf1fd5d32
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Wed Dec 30 12:42:01 2026 -0500
+
+    update .ignore files
+
+commit 1b6a1d8e35461cef1e2fbd1b790f81e947fd5dd2
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Wed Dec 30 12:38:14 2026 -0500
+
+    organize codebase
+
+commit 19fd9a4147a4f141f812cbc29d46eac7ba70296f
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Wed Dec 30 12:36:50 2026 -0500
+
+    add planned experiments
+
+commit 206fa107e47a5189946f66f5ee3f10ab2c1f1e7d
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Tue Dec 29 10:42:37 2026 -0500
+
+    fix system prompt templating
+
+commit 5dc5637051d3ae380845c0247d7dfe20a87c147a
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Mon Dec 28 20:41:58 2026 -0500
+
+    fix validation run
+
+commit 60e2b1d01f60957b0fd20d0e165ae55264f73fa5
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Sun Dec 27 17:19:57 2026 -0500
+
+    padding and masking for ihy data
+
+commit debeb6ccdd0b27a0c1c739498c7746240a2b8c74
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Mon Dec 21 21:55:18 2026 -0500
+
+    batch and encode ihy
+
+commit 00c4c92b9b402a8b6814f9e7958f3e68895b03c1
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Mon Dec 21 11:13:35 2026 -0500
+
+    add py[cod] to gitignore
+
+commit 3194f77b121a0ac92d23a87e421662ed6c8f2882
+Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
+Date:   Fri Dec 18 16:47:20 2026 -0500
+
+    sft smol with ihy dataset
+
 commit c84bea124b2083620d84bedaed55b490a3c32a3d
 Author: GrazingGladehart <gabe.hjerstedt@gmail.com>
 Date:   Fri Dec 18 10:58:21 2026 -0500
