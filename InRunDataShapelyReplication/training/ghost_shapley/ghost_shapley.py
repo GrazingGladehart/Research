@@ -6,7 +6,8 @@ from model.nanoGPT import SmallLanguageModel
 from model.config import ModelConfig
 from data.dataset import Shakespeare
 from matplotlib import pyplot as plt
-
+device = 'cuda' if torch.cuda.is_available() else 'cpu'
+print(device)
 
 # Hook Functions
 def forward_hook(module, input, output):
@@ -22,8 +23,6 @@ def estimate_val_loss(m):
     return loss
 
 # Construct Model
-device = 'cuda' if torch.cuda.is_available() else 'cpu'
-print(device)
 model = SmallLanguageModel()
 model = model.to(device)
 optimizer = torch.optim.SGD(model.parameters(), lr=ModelConfig.learning_rate)
