@@ -10,7 +10,7 @@ from data.dataset import Shakespeare
 def estimate_val_loss(m):
     m.eval()
     xb, yb = m.get_batch('val')
-    logits, loss = m(xb, yb)
+    _, loss = m(xb, yb)
     m.train()
     return loss
 
