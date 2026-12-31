@@ -21,6 +21,16 @@ import einops
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 print(device)
 
+import mlflow
+# The set_experiment API creates a new experiment if it doesn't exist.
+mlflow.set_experiment("Linear vs Trainable SFT Experiment")
+
+# IMPORTANT: Enable system metrics monitoring
+mlflow.config.enable_system_metrics_logging()
+mlflow.config.set_system_metrics_sampling_interval(10)
+
+
+
 # GET MODEL
 checkpoint = "HuggingFaceTB/SmolLM2-135M-Instruct"
 tokenizer = AutoTokenizer.from_pretrained(checkpoint)
@@ -151,7 +161,7 @@ plt_summed_ghosts_per_run = []
 plt_batched_shapley_per_run = []
 
 # TRAIN MODEL
-for steps in range(2):#ModelConfig.max_iters):
+for epoch in range(2):#ModelConfig.max_iters):
 
     train_size, val_size = 2, 2
 
@@ -163,9 +173,9 @@ for steps in range(2):#ModelConfig.max_iters):
     # MASK PADDINGS
     attention_mask = X_padded.ne(tokenizer.pad_token_id)
     # FORWARD PASS    
-    outputs = model(input_ids=X_padded, attention_mask=attention_mask, labels=y_padded)
+    tr_outputs = model(input_ids=X_padded, attention_mask=attention_mask, labels=y_padded)
     # BACKWARD PASS
-    g_tr = torch.autograd.grad(outputs.loss, params)
+    g_tr = torch.autograd.grad(tr_outputs.loss, params)
 
 
     current_mode = 'val'
@@ -176,12 +186,12 @@ for steps in range(2):#ModelConfig.max_iters):
     # MASK PADDINGS
     attention_mask = Xp.ne(tokenizer.pad_token_id)
     # FORWARD PASS
-    outputs = model(input_ids=Xp, attention_mask=attention_mask, labels=yp)
+    val_outputs = model(input_ids=Xp, attention_mask=attention_mask, labels=yp)
     # BACKWARD PASS
-    g_val = torch.autograd.grad(outputs.loss, params, retain_graph=True)
+    g_val = torch.autograd.grad(val_outputs.loss, params, retain_graph=True)
 
     # Add to graph
-    plt_validation_loss_per_run.append(float(outputs.loss))
+    plt_validation_loss_per_run.append(float(val_outputs.loss))
 
     # Apply the training-loss gradients
     for p, g in zip(params, g_tr):
@@ -248,6 +258,21 @@ for steps in range(2):#ModelConfig.max_iters):
     plt_summed_ghosts_per_run.append(ghost.detach().sum())
     plt_batched_shapley_per_run.append(global_shapley.detach())
 
+    
+
+    # Log epoch metrics
+    mlflow.log_metrics(
+        {
+            "train_loss": tr_outputs.loss,
+            "global_shapley": global_shapley.detach(),
+            "val_loss": val_outputs.loss,
+            "summed_ghosts_per_run": ghost.detach().sum(),
+        },
+        step=epoch,
+    )
+    # Log checkpoint at the end of each epoch
+    mlflow.pytorch.log_model(model, name=f"checkpoint_{epoch}")
+
 # REMOVE HOOKS
 for hook in hooks:
     hook.remove()
@@ -275,3 +300,7 @@ with open('linear_vs_trainable.jsonl', 'w', encoding='utf-8') as results_file:
 
 # SAVE WEIGHTS
 torch.save(model.state_dict(), 'Smol_SFT.pth')
+
+
+# Log the final trained model
+model_info = mlflow.pytorch.log_model(model, name="final_model")

@@ -1,11 +1,7 @@
-print('TITLE: Batch vs Linear Experiment:')
+print('TITLE: Decoder Shapley Final Run:')
 print('AUTHOR: GabeHj | DATE: 31-12-2026')
 print('\nDESCRIPTION:')
-print('This experiment uses a decoder-only custom transformer')
-print('It trains on a corpus of Shakespeare text')
-print('Both Shapley scores and the Shapley scores attributed to batches are calculated.')
-print('True Shapley approximations are summed to compare against the batched Shapleys')
+
 print('\nPURPOSE: ')
-print('Show how Shapleys can be calculated from pre-training data')
-print('Compare different ways of getting Shapley scores')
+
 print('---------------------')

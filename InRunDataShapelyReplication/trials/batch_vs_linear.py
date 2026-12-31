@@ -20,6 +20,8 @@ from model.nanoGPT import SmallLanguageModel
 from model.config import ModelConfig
 from data.dataset import Shakespeare
 
+import mlflow
+mlflow.autolog()
 
 # Hook Functions
 def forward_hook(module, input, output):
