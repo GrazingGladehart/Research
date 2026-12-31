@@ -30,15 +30,16 @@ optimizer = torch.optim.SGD(model.parameters(), lr=ModelConfig.learning_rate)
 # Graphs
 plt_shapleys = []
 plt_ghost_shapleys = []
+plt_losses = []
 
 # Hooked deltas and activations
 hook_data = {'tr': {}, 'val': {} }
-
+hooks = []
 # Hook each layer and register forward and backward passes
 for name, module in model.named_modules():
     if isinstance(module, torch.nn.Linear):
-        fhook = module.register_forward_hook(forward_hook)
-        bhook = module.register_full_backward_hook(backward_hook)
+        hooks.append(module.register_forward_hook(forward_hook))
+        hooks.append(module.register_full_backward_hook(backward_hook))
         hook_data['tr'][module] = {}
         hook_data['val'][module] = {}
 # Set node btw train and validation for hooking data
@@ -62,6 +63,7 @@ for steps in range(ModelConfig.max_iters):
     current_mode = 'val'
     valLoss = estimate_val_loss(model)
     g_val = torch.autograd.grad(valLoss, params, retain_graph=True)
+    plt_losses.append(valLoss)
 
     # Evaluate Loss with respect to training run
     current_mode = 'tr'
@@ -108,34 +110,25 @@ for steps in range(ModelConfig.max_iters):
 
 
 # Remove hooks
-fhook.remove()
-bhook.remove()
+for hook in hooks:
+    hook.remove()
 
-# Create Graph of Ghost Shapleys vs Batched Shapleys
-plt.scatter(range(ModelConfig.max_iters),  plt_ghost_shapleys, color='orange', label='Ghost Shapleys')
-plt.scatter(range(ModelConfig.max_iters),  plt_shapleys, color='red', label='Batched Shapleys')
-plt.xlabel('Training Run')
-plt.ylabel('Shapley Value')
-plt.legend()
-plt.title("Accuracy of Batched Shapleys vs \n Ghost Shapleys Derived from Linear Layers")
-plt.savefig('ghostVBatched.png', dpi=150, bbox_inches="tight")
 
-# Create Graph of shapley Data Accumulation
-plt.plot(range(len(data_shapley)), data_shapley.cpu(), color='blue', label='Shapley Values')
-plt.xlabel('Training Data Index')
-plt.ylabel('Shapley Value')
-plt.title("Accumulated Shapley Values for Training Data")
-plt.savefig('shapleyAccumulation.png', dpi=150, bbox_inches="tight")
+# SAVE VALUES
+def untensor(data):
+    ls = []
+    for val in data:
+        ls.append(float(val))
+    return ls
 
 # Save the accumulated data values and plotted series as one JSONL record.
-with open('shapley_results.jsonl', 'w', encoding='utf-8') as results_file:
+with open('decoder_shapley.jsonl', 'w', encoding='utf-8') as results_file:
     json.dump(
         {
             'data_shapley': data_shapley.detach().cpu().tolist(),
-            'plt_shapleys': [value for value in plt_shapleys],
-            'plt_ghost_shapleys': [
-                value for value in plt_ghost_shapleys
-            ],
+            'shapleys_per_run': untensor(plt_shapleys),
+            'ghost_shapleys_per_run': untensor(plt_ghost_shapleys),
+            'loss_per_run' : untensor(plt_losses)
         },
         results_file,
         allow_nan=False,
