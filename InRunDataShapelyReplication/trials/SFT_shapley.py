@@ -32,3 +32,4 @@ print(
 # Log the final trained model
 model_info = mlflow.pytorch.log_model(model, name="final_model")
 
+ 
